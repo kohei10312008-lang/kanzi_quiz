@@ -198,6 +198,8 @@ body{font-family:'M PLUS Rounded 1c','Hiragino Maru Gothic Pro',sans-serif;backg
 .profile-card .pc-name{font-size:1rem;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:10px;}
 .profile-card .pc-avatar{width:36px;height:36px;border-radius:50%;background:var(--red-lt);display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
 .profile-card .pc-del{color:var(--ink-sub);font-size:.85rem;padding:6px 10px;border-radius:50px;background:var(--surface);}
+.profile-card .pc-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.profile-card .pc-edit{font-size:.95rem;padding:6px 8px;border-radius:50px;background:var(--surface);}
 .sub-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
 .back-btn{background:var(--bg);border:2px solid var(--border);border-radius:50px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:.8rem;color:var(--ink-sub);cursor:pointer;transition:all .12s;}
 .back-btn:hover{border-color:var(--ink-sub);}
@@ -843,6 +845,22 @@ function selectProfile(id){
   goMenu();
 }
 
+function renameProfile(id,ev){
+  ev.stopPropagation();
+  const profiles=loadProfiles();
+  const p=profiles.find(x=>x.id===id);
+  if(!p)return;
+  const newName=prompt('新しい名前を入力してください（10文字まで）',p.name);
+  if(newName===null)return;
+  const trimmed=newName.trim().slice(0,10);
+  if(!trimmed){alert('名前を入力してください。');return;}
+  if(profiles.some(x=>x.id!==id&&x.name===trimmed)){alert('同じ名前のプロフィールがすでにあります。');return;}
+  p.name=trimmed;
+  saveProfiles(profiles);
+  if(activeProfileId===id)updateProfileLabel();
+  renderProfileList();
+}
+
 function deleteProfile(id,ev){
   ev.stopPropagation();
   const profiles=loadProfiles();
@@ -870,7 +888,10 @@ function renderProfileList(){
   list.innerHTML=profiles.map(p=>`
     <button class="profile-card" onclick="selectProfile('${p.id}')">
       <span class="pc-name"><span class="pc-avatar">${avatarFor(p.id)}</span>${p.name}</span>
-      <span class="pc-del" onclick="deleteProfile('${p.id}',event)">削除</span>
+      <span class="pc-actions">
+        <span class="pc-edit" onclick="renameProfile('${p.id}',event)">✏️</span>
+        <span class="pc-del" onclick="deleteProfile('${p.id}',event)">削除</span>
+      </span>
     </button>
   `).join('');
 }
