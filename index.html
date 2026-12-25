@@ -252,6 +252,11 @@ body{font-family:'M PLUS Rounded 1c','Hiragino Maru Gothic Pro',sans-serif;backg
 .badge-modal-progress-text{font-size:.72rem;color:var(--ink-sub);font-weight:700;}
 .badge-modal-close{width:100%;padding:14px;border-radius:50px;border:none;background:var(--ink);color:white;font-family:inherit;font-weight:800;font-size:.9rem;cursor:pointer;}
 </style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#7b5ea7">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 
@@ -1411,5 +1416,6 @@ function quitQuiz(){
   goMenu();
 }
 </script>
+  <script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }</script>
 </body>
 </html>
